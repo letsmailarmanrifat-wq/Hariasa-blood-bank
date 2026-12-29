@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hariasa Blood Bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c8102e;--ink:#1f1a1b;--mute:#6b6062;--line:#eadfe1;--tint:#fdf1f3;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font:16px/1.6 Archivo,system-ui,sans-serif;background:#fff;color:var(--ink)}
+aside{position:fixed;inset:0 auto 0 0;width:240px;background:var(--tint);border-right:1px solid var(--line);padding:20px 14px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;margin-bottom:24px}
+aside a{display:block;padding:11px 14px;border-radius:8px;color:var(--ink);text-decoration:none;margin-bottom:4px}
+aside a:hover{background:#fff}
+aside a[aria-current]{background:var(--red);color:#fff}
+main{margin-left:240px;padding:40px 28px;max-width:1150px}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin-bottom:10px}
+.mute{color:var(--mute)}
+button,input,select,.btn{font:inherit;border-radius:8px;padding:11px 14px}
+input,select{background:#fff;color:var(--ink);border:1px solid #d5c6c9;width:100%}
+button,.btn{background:var(--red);color:#fff;border:1px solid var(--red);cursor:pointer;font-weight:600;text-decoration:none;display:inline-block}
+.alt{background:#fff;color:var(--red)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0;min-width:0}
+legend{font-weight:700;color:var(--red);padding:0 8px}
+.tiles,.groups{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0}
+.tiles input{position:absolute;opacity:0}
+.tiles span{display:block;text-align:center;padding:13px 0;border:2px solid var(--line);border-radius:8px;font-weight:700;cursor:pointer}
+.tiles input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.tiles input:focus-visible+span{outline:3px solid var(--ink)}
+.groups{margin:24px 0}
+.groups button{background:#fff;color:var(--ink);border:2px solid var(--line);font-size:1.4rem;padding:18px 0}
+.groups button.give{background:var(--red);border-color:var(--red);color:#fff}
+.groups button[aria-pressed=true]{outline:4px solid var(--ink)}
+.stat{margin:28px 0;padding:22px;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:10px;max-width:320px}
+.stat b{display:block;font-size:2.6rem;color:var(--red)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{background:var(--tint)}
+@media(max-width:720px){aside{position:sticky;top:0;bottom:auto;width:auto;display:flex;overflow-x:auto;gap:4px;padding:8px;z-index:2;border-right:0}.logo{margin:0 6px 0 0}.logo span{display:none}aside a{white-space:nowrap;margin:0}main{margin:0;padding:24px 16px}}
+.hero{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;background:var(--tint);border-radius:20px;padding:36px 28px}
+.hero>div{flex:1 1 320px}.hero p{margin-bottom:18px}
+.drop{flex:0 0 150px;margin:auto;animation:beat 1.8s ease-in-out infinite}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:22px 0}
+figure{margin:0;overflow:hidden;border-radius:14px;border:1px solid var(--line)}
+figure img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .4s}
+figure:hover img{transform:scale(1.05)}
+figcaption{padding:10px 14px;font-size:.9rem}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:28px}
+.tips h2{font-size:1.15rem;color:var(--red);border-bottom:2px solid var(--line);padding-bottom:6px;margin-bottom:8px}
+.tips ul{padding-left:18px}
+section:not([hidden]){animation:in .35s ease-out}
+button,.btn{transition:transform .15s}button:hover,.btn:hover{transform:translateY(-2px)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@keyframes beat{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.1)}28%{transform:scale(1.03)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero{background:linear-gradient(90deg,rgba(255,255,255,.85) 30%,rgba(255,255,255,0) 70%),url("background.jpg") center/cover,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%20300%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22800%22%20height%3D%22300%22%20fill%3D%22%23fdf1f3%22/%3E%3Cpath%20transform%3D%22translate%28520%2010%29%20scale%288%29%22%20opacity%3D%220.22%22%20fill%3D%22%23c8102e%22%20d%3D%22M16%202C11%209%206%2015%206%2020a10%2010%200%200%200%2020%200C26%2015%2021%209%2016%202z%22/%3E%3Cpath%20transform%3D%22translate%28440%20150%29%20scale%283.5%29%22%20opacity%3D%220.16%22%20fill%3D%22%23c8102e%22%20d%3D%22M16%202C11%209%206%2015%206%2020a10%2010%200%200%200%2020%200C26%2015%2021%209%2016%202z%22/%3E%3Cpath%20transform%3D%22translate%28720%20140%29%20scale%284.5%29%22%20opacity%3D%220.18%22%20fill%3D%22%23c8102e%22%20d%3D%22M16%202C11%209%206%2015%206%2020a10%2010%200%200%200%2020%200C26%2015%2021%209%2016%202z%22/%3E%3Cpath%20transform%3D%22translate%28380%2020%29%20scale%282%29%22%20opacity%3D%220.14%22%20fill%3D%22%23c8102e%22%20d%3D%22M16%202C11%209%206%2015%206%2020a10%2010%200%200%200%2020%200C26%2015%2021%209%2016%202z%22/%3E%3Cpath%20d%3D%22M0%20250h420l20-35%2030%2070%2025-55%2015%2020h290%22%20fill%3D%22none%22%20stroke%3D%22%23c8102e%22%20stroke-width%3D%224%22%20opacity%3D%22.8%22/%3E%3C/svg%3E") center/cover;min-height:340px}
+.hero .drop{display:none}
+body{background:#f8f9fb}
+aside{position:sticky;inset:0 0 auto 0;width:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:10px max(14px,calc(50% - 570px));background:#111a2e;border:0;z-index:5}
+aside a{color:#dbe0ec;margin:0;border-radius:30px;padding:7px 13px}aside a:hover{background:#27324b}
+.logo{margin:0 auto 0 0;color:#fff}
+main{margin:0;padding:0;max-width:none;min-height:70vh}
+section{padding-bottom:40px}section>:not(.ban,.hero){max-width:1100px;margin-left:auto;margin-right:auto;width:calc(100% - 32px)}
+.ban,.hero{background:radial-gradient(circle at 85% 30%,#6b1a32,transparent 45%),#111a2e;color:#fff;border-bottom:3px solid var(--red);border-radius:0;padding:56px max(16px,calc(50% - 550px));margin-bottom:28px}
+.ban .mute,.hero .mute{color:#c3c9d8}.hero{min-height:380px}
+.card,details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+details{margin-bottom:12px}summary{font-weight:700;cursor:pointer}
+footer{display:flex;flex-wrap:wrap;gap:32px;background:#111a2e;color:#c3c9d8;padding:36px max(16px,calc(50% - 550px))}footer>div{flex:1 1 240px}footer b{color:#fff}footer a{color:#c3c9d8}footer button{margin:4px;background:#1d2942;border-color:#34415e;border-radius:30px;min-width:62px}
+@media(max-width:720px){aside{position:static;overflow:visible;padding:10px}.logo{width:100%}.logo span{display:inline}main{padding:0}}
+.history{margin-top:36px}.history ol{list-style:none;padding:0;margin-top:16px;border-left:3px solid var(--red)}.history li{position:relative;padding:0 0 20px 22px}.history li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--red)}.history small{display:block;color:var(--red);font-weight:700}
+.people img{object-position:top}
+</style>
+</head>
+<body>
+<aside><div class="logo"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path fill="#c8102e" d="M16 2C11 9 6 15 6 20a10 10 0 0 0 20 0C26 15 21 9 16 2z"/><path fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" d="M8 20h4l2-4 3 8 2-4h5"/></svg><span>Hariasa Blood Bank</span></div>
+<a href="#home">Home</a><a href="#find">Find donors</a><a href="#add">Add donor</a><a href="#match">Compatibility</a><a href="#health">Health tips</a><a href="#help">Emergency</a><a href="#faq">FAQ</a><a href="#about">About</a></aside>
+<main>
+<section id="home"><div class="hero"><div><h1>Find the right blood donor, faster.</h1><p class="mute">Search donors, add new ones and check which blood groups match.</p>
+<a class="btn" href="#find">Find donors</a> <a class="btn alt" href="#add">Add donor</a><p style="margin:18px 0 0"><b id="total">0</b> donors listed</p></div>
+<svg class="drop" width="150" height="150" viewBox="0 0 32 32" aria-hidden="true"><path fill="#c8102e" d="M16 2C11 9 6 15 6 20a10 10 0 0 0 20 0C26 15 21 9 16 2z"/><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" d="M8 20h4l2-4 3 8 2-4h5"/></svg></div>
+<div class="pics"><figure><img src="doctor.jpg" data-art="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20150%22%3E%3Crect%20width%3D%22200%22%20height%3D%22150%22%20fill%3D%22%23fdf1f3%22/%3E%3Cpath%20d%3D%22M68%20150v-30q0-30%2032-30t32%2030v30z%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2266%22%20r%3D%2221%22%20fill%3D%22%23c98e6a%22/%3E%3Cpath%20d%3D%22M78%2064q0-25%2022-25t22%2025q-22-6-44-14z%22%20fill%3D%22%232b1d1a%22/%3E%3Ccircle%20cx%3D%2293%22%20cy%3D%2268%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2268%22%20r%3D%222%22/%3E%3Cpath%20d%3D%22M93%2076q7%206%2014%200%22%20fill%3D%22none%22%20stroke%3D%22%231f1a1b%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M86%2094q0%2034%2018%2034t14-20%22%20fill%3D%22none%22%20stroke%3D%22%231f1a1b%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%22119%22%20cy%3D%22106%22%20r%3D%225%22%20fill%3D%22%23c8102e%22/%3E%3Cpath%20d%3D%22M160%2025h10v10h10v10h-10v10h-10V45h-10V35h10z%22%20fill%3D%22%23c8102e%22/%3E%3C/svg%3E" alt="Doctor at a donation centre" onerror="this.onerror=null;this.src=this.dataset.art;this.parentNode.lastChild.textContent=this.alt"><figcaption>Doctor at a donation centre (AI-generated image)</figcaption></figure><figure><img src="donor.jpg" data-art="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20150%22%3E%3Crect%20width%3D%22200%22%20height%3D%22150%22%20fill%3D%22%23fdf1f3%22/%3E%3Cpath%20d%3D%22M38%20150v-30q0-30%2032-30t32%2030v30z%22%20fill%3D%22%23c8102e%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2266%22%20r%3D%2221%22%20fill%3D%22%23c98e6a%22/%3E%3Cpath%20d%3D%22M48%2064q0-25%2022-25t22%2025q-22-6-44-14z%22%20fill%3D%22%232b1d1a%22/%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2268%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2277%22%20cy%3D%2268%22%20r%3D%222%22/%3E%3Cpath%20d%3D%22M63%2076q7%206%2014%200%22%20fill%3D%22none%22%20stroke%3D%22%231f1a1b%22%20stroke-width%3D%222%22/%3E%3Crect%20x%3D%22155%22%20y%3D%2225%22%20width%3D%2228%22%20height%3D%2242%22%20rx%3D%226%22%20fill%3D%22%23c8102e%22/%3E%3Cpath%20d%3D%22M169%2067q0%2070-75%2062%22%20fill%3D%22none%22%20stroke%3D%22%23c8102e%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M169%2010v15%22%20stroke%3D%22%231f1a1b%22%20stroke-width%3D%223%22/%3E%3C/svg%3E" alt="Donor giving blood" onerror="this.onerror=null;this.src=this.dataset.art;this.parentNode.lastChild.textContent=this.alt"><figcaption>Donor giving blood (AI-generated image)</figcaption></figure><figure><img src="patient.jpg" data-art="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20150%22%3E%3Crect%20width%3D%22200%22%20height%3D%22150%22%20fill%3D%22%23fdf1f3%22/%3E%3Cpath%20d%3D%22M68%20150v-30q0-30%2032-30t32%2030v30z%22%20fill%3D%22%238fb8d8%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2266%22%20r%3D%2221%22%20fill%3D%22%23c98e6a%22/%3E%3Cpath%20d%3D%22M78%2064q0-25%2022-25t22%2025q-22-6-44-14z%22%20fill%3D%22%232b1d1a%22/%3E%3Ccircle%20cx%3D%2293%22%20cy%3D%2268%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2268%22%20r%3D%222%22/%3E%3Cpath%20d%3D%22M93%2076q7%206%2014%200%22%20fill%3D%22none%22%20stroke%3D%22%231f1a1b%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M20%20150v-30h160v30z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M160%2045c-8-18-32-2%200%2020%2032-22%208-38%200-20z%22%20fill%3D%22%23c8102e%22/%3E%3C/svg%3E" alt="Patient recovering" onerror="this.onerror=null;this.src=this.dataset.art;this.parentNode.lastChild.textContent=this.alt"><figcaption>Patient recovering (AI-generated image)</figcaption></figure></div>
+<div class="history" lang="bn"><h2>রক্তদানের ইতিহাস</h2><div class="pics people"><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/William_Harvey_2.jpg?width=500" alt="উইলিয়াম হার্ভে" loading="lazy" onerror="this.parentNode.remove()"><figcaption>উইলিয়াম হার্ভে<br><a href="https://commons.wikimedia.org/wiki/File:William_Harvey_2.jpg" target="_blank" rel="noopener">ছবি: উইকিমিডিয়া কমন্স (পাবলিক ডোমেইন)</a></figcaption></figure><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/James_Blundell_(physician).jpg?width=500" alt="জেমস ব্লান্ডেল" loading="lazy" onerror="this.parentNode.remove()"><figcaption>জেমস ব্লান্ডেল<br><a href="https://commons.wikimedia.org/wiki/File:James_Blundell_(physician).jpg" target="_blank" rel="noopener">ছবি: উইকিমিডিয়া কমন্স (পাবলিক ডোমেইন)</a></figcaption></figure><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Karl_Landsteiner_nobel.jpg?width=500" alt="কার্ল ল্যান্ডস্টেইনার" loading="lazy" onerror="this.parentNode.remove()"><figcaption>কার্ল ল্যান্ডস্টেইনার<br><a href="https://commons.wikimedia.org/wiki/File:Karl_Landsteiner_nobel.jpg" target="_blank" rel="noopener">ছবি: উইকিমিডিয়া কমন্স (পাবলিক ডোমেইন)</a></figcaption></figure></div><ol><li><b>আদিমযুগ</b><small>খ্রিষ্টপূর্ব ৫০০০ – ১০০০</small><p>রক্তকে জীবনীশক্তি মনে করা হতো। তখন রক্ত পরিসঞ্চালনের পদ্ধতি জানা ছিল না। <a href="https://en.wikipedia.org/wiki/Blood_transfusion" target="_blank" rel="noopener">উইকিপিডিয়ায় পড়ুন</a></p></li><li><b>মধ্যযুগ</b><small>১২০০ – ১৮১৮ খ্রিষ্টাব্দ</small><p>১৬২৮ সালে উইলিয়াম হার্ভে রক্ত সঞ্চালন ব্যাখ্যা করেন। ১৬৬৭ সালে প্রাণীর রক্ত মানুষের দেহে দেওয়ার পরীক্ষা হয়। <a href="https://en.wikipedia.org/wiki/William_Harvey" target="_blank" rel="noopener">উইকিপিডিয়ায় পড়ুন</a></p></li><li><b>আধুনিক যুগ</b><small>১৮১৮ – ২০০২ খ্রিষ্টাব্দ</small><p>১৮১৮ সালে জেমস ব্লান্ডেল মানুষ থেকে মানুষে রক্ত দেন। ১৯০১ সালে কার্ল ল্যান্ডস্টেইনার রক্তের গ্রুপ আবিষ্কার করেন। <a href="https://en.wikipedia.org/wiki/James_Blundell_(physician)" target="_blank" rel="noopener">উইকিপিডিয়ায় পড়ুন</a></p></li><li><b>উপমহাদেশ</b><small>১৯২৫ – ১৯৯৬ খ্রিষ্টাব্দ</small><p>ধীরে ধীরে রক্ত পরিসঞ্চালন সেবা ও ব্লাড ব্যাংক গড়ে ওঠে। ১৯৯৬ সালে ভারতের সুপ্রিম কোর্ট পেশাদার রক্ত বিক্রি বন্ধের নির্দেশ দেয়। <a href="https://en.wikipedia.org/wiki/Blood_donation_in_India" target="_blank" rel="noopener">উইকিপিডিয়ায় পড়ুন</a></p></li><li><b>বাংলাদেশ</b><small>১৯৭৩ খ্রিষ্টাব্দ – চলমান</small><p>স্বাধীনতার আগে ১৯৫০ সালে ঢাকা মেডিকেল কলেজ হাসপাতালে রক্ত পরিসঞ্চালন সেবা চালু হয়। ১৯৭৮ সালে সন্ধানী স্বেচ্ছায় রক্তদান কর্মসূচি শুরু করে। <a href="https://en.wikipedia.org/wiki/Blood_donation_in_Bangladesh" target="_blank" rel="noopener">উইকিপিডিয়ায় পড়ুন</a></p></li></ol></div></section>
+<section id="find" hidden><div class="ban"><h1>Find donors</h1></div>
+<div class="form"><label>Patient’s blood group<select id="sg"><option value="">All groups</option></select></label><label>Area<input id="sa" placeholder="e.g. Mirpur"></label></div>
+<div class="scroll"><table><thead><tr><th>Name</th><th>Group</th><th>Area</th><th>Phone</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p style="margin-top:14px"><button class="alt" id="sample">Add sample donors</button></p></section>
+<section id="add" hidden><div class="ban"><h1>Add a donor</h1><p class="mute">All fields are required. Donors you add stay in this browser only.</p></div>
+<form id="form">
+<fieldset><legend>Personal details</legend><div class="form"><label>Full name<input name="name" required maxlength="40"></label><label>Phone (11 digits)<input name="phone" required pattern="01[0-9]{9}" inputmode="numeric" placeholder="01XXXXXXXXX"></label></div></fieldset>
+<fieldset><legend>Blood group</legend><div class="tiles" id="rg"></div></fieldset>
+<fieldset><legend>Location</legend><label>Area<input name="area" required maxlength="30" placeholder="e.g. Mirpur"></label></fieldset>
+<button>Save donor</button> <button type="reset" class="alt">Clear</button> <p id="msg" role="status"></p></form>
+<fieldset><legend>Import a list</legend><label for="bulk">Paste lines with a blood group and phone number. They are saved only in this browser.</label>
+<textarea id="bulk" rows="8" style="width:100%;font:inherit;margin:10px 0;padding:10px;border:1px solid #d5c6c9;border-radius:8px"></textarea>
+<button type="button" id="import">Import donors</button> <p id="imsg" role="status"></p></fieldset></section>
+<section id="match" hidden><div class="ban"><h1>Who can donate to you?</h1><p class="mute">Choose the patient’s blood group. Groups that can give red cells turn red.</p></div><div class="groups" id="groups"></div><p id="answer" aria-live="polite"></p></section>
+<section id="about" hidden><div class="ban"><h1>About</h1></div><p>Hariasa Blood Bank is a student project by Arman Hossain Rifat. It is not a licensed blood bank, so always confirm compatibility with hospital testing.</p><p style="margin-top:12px">Donors are usually healthy adults of about 50 kg or more, with about 3–4 months between whole blood donations. A doctor or blood centre decides. In an emergency in Bangladesh, call 999.</p></section>
+<section id="health" hidden><div class="ban"><h1>Health tips</h1><p class="mute">Look after yourself before, during and after donating.</p></div><div class="tips"><div><h2>Before donating</h2><ul><li>Sleep well the night before.</li><li>Eat a meal and drink plenty of water.</li><li>Tell the staff about any illness or medicine.</li></ul></div><div><h2>During donation</h2><ul><li>Stay relaxed and keep your arm still.</li><li>Tell the staff at once if you feel dizzy or unwell.</li></ul></div><div><h2>After donating</h2><ul><li>Rest for 10–15 minutes and have a drink and snack.</li><li>Avoid heavy lifting and hard exercise that day.</li><li>If you feel faint, lie down and raise your legs. See a doctor if it continues.</li></ul></div></div></section>
+<section id="help" hidden><div class="ban"><h1>Emergency help</h1><p class="mute">National hotlines in Bangladesh.</p></div><div class="tips"><div class="card"><h2>999</h2><p>National emergency service, including ambulance.</p><a class="btn" href="tel:999">Call 999</a></div><div class="card"><h2>16263</h2><p>Shastho Batayan health advice line.</p><a class="btn" href="tel:16263">Call 16263</a></div></div></section>
+<section id="faq" hidden><div class="ban"><h1>Questions and answers</h1><p class="mute">General guidance. A doctor or blood centre makes the decision.</p></div><details><summary>Who can donate blood?</summary><p>Usually healthy adults aged about 18 to 60 who weigh about 50 kg or more.</p></details><details><summary>How often can I donate?</summary><p>Usually every 3 to 4 months for whole blood.</p></details><details><summary>Is donating safe?</summary><p>It is generally safe when sterile, single-use equipment is used.</p></details><details><summary>How do I find a donor?</summary><p>Open Find donors, choose the patient’s blood group and call a donor. The hospital must still test compatibility.</p></details></section>
+</main>
+<footer><div><b>Hariasa Blood Bank</b><p>A student project connecting blood donors with people in need.</p></div><div><b>Find by blood group</b><p id="fg"></p></div><div><b>Quick links</b><p><a href="#find">Search donors</a><br><a href="#help">Emergency help</a><br><a href="#faq">FAQ</a><br><a href="https://github.com/letsmailarmanrifat-wq/Hariasa-blood-bank">GitHub</a></p></div></footer>
+<script>
+const G=['O-','O+','A-','A+','B-','B+','AB-','AB+'],$=id=>document.getElementById(id);
+const canGive=(d,p)=>{const a=d.slice(0,-1),b=p.slice(0,-1);return(a==='O'||a===b||b==='AB')&&(d.endsWith('-')||p.endsWith('+'))};
+let donors=[];
+try{donors=JSON.parse(localStorage.getItem('hariasa'))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem('hariasa',JSON.stringify(donors));return true}catch(e){return false}};
+
+G.forEach(g=>{
+  $('sg').add(new Option(g));
+  $('rg').insertAdjacentHTML('beforeend',`<label><input type="radio" name="group" value="${g}" required><span>${g}</span></label>`);
+  const b=document.createElement('button');b.textContent=g;b.onclick=()=>pick(g);$('groups').append(b);
+});
+function pick(p){
+  [...$('groups').children].forEach(b=>{b.classList.toggle('give',canGive(b.textContent,p));b.setAttribute('aria-pressed',b.textContent===p)});
+  $('answer').textContent=`A ${p} patient can receive red cells from: ${G.filter(d=>canGive(d,p)).join(', ')}.`;
+  $('sg').value=p;render();
+}
+function render(){
+  const g=$('sg').value,a=$('sa').value.trim().toLowerCase();
+  const all=[...shared,...donors.filter(d=>!shared.some(x=>x.phone===d.phone))];
+  const list=all.filter(d=>(!g||canGive(d.group,g))&&d.area.toLowerCase().includes(a));
+  const body=$('rows');body.replaceChildren();
+  list.forEach(d=>{
+    const tr=body.insertRow();
+    [d.name,d.group,d.area,d.phone].forEach(v=>tr.insertCell().textContent=v);
+    const b=document.createElement('button');b.className='alt';b.textContent='Delete';
+    b.onclick=()=>{if(b.textContent==='Delete'){b.textContent='Confirm delete';return}donors=donors.filter(x=>x!==d);save();render()};
+    const cell=tr.insertCell();
+    if(shared.includes(d)){const c=document.createElement('a');c.href='tel:'+d.phone;c.textContent='Call';cell.append(c)}else cell.append(b);
+  });
+  $('total').textContent=all.length;
+  if(!list.length){const c=body.insertRow().insertCell();c.colSpan=5;c.textContent=all.length?'No matching donor. Try another area.':'No donors yet. Add one or load sample donors.'}
+}
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));
+  d.name=d.name.trim();d.area=d.area.trim();
+  if(!d.name||!d.area){$('msg').textContent='Enter a name and area.';return}
+  if(donors.some(x=>x.phone===d.phone)){$('msg').textContent='This phone number is already registered.';return}
+  donors.push(d);$('msg').textContent=save()?'Donor saved.':'Added, but your browser blocked saving.';
+  e.target.reset();render();
+};
+$('sample').onclick=()=>{
+  [['Sample Donor 1','O+','Mirpur'],['Sample Donor 2','A+','Dhanmondi'],['Sample Donor 3','O-','Uttara']].forEach(([name,group,area],i)=>{
+    const phone='0100000000'+i;
+    if(!donors.some(x=>x.phone===phone))donors.push({name,group,area,phone});
+  });
+  save();render();
+};
+$('sg').onchange=$('sa').oninput=render;
+
+function parseList(text){
+  const out=[];let current='';
+  text.split('\n').forEach(line=>{
+    const m=line.match(/\b(AB|A|B|O)\s*([+-])/i);
+    const phones=line.match(/01\d{9}/g);
+    const group=m?m[1].toUpperCase()+m[2]:current;
+    if(!phones){if(m&&/blood/i.test(line))current=group;return}
+    if(!group)return;
+    const name=line.split(/[(:]|\b(?:AB|A|B|O)\s*[+-]|01\d/i)[0].trim().slice(0,40)||'Donor';
+    phones.forEach(phone=>out.push({name,group,area:'Dhaka',phone}));
+  });
+  return out;
+}
+$('import').onclick=()=>{
+  const found=parseList($('bulk').value);let n=0;
+  found.forEach(d=>{if(!donors.some(x=>x.phone===d.phone)){donors.push(d);n++}});
+  const ok=save();render();
+  $('imsg').textContent=`Imported ${n} donors.`+(ok?'':' Your browser blocked saving.');
+};
+const shared=parseList(`A- 01933892321
+A- 01844464155
+A- 01676335830
+A- 01883586717
+A+ 01706926694
+A+ 01689223789
+A+ 01703268335
+A+ 01875024194
+A+ 01710376348
+A+ 01928275633
+A+ 01890372558
+A+ 01911303620
+A+ 01910902996
+A+ 01995362098
+A+ 01715323084
+A+ 01701833905
+A+ 01877793861
+A+ 01937906789
+AB- 01913545498
+AB+ 01626804795
+AB+ 01925582350
+AB+ 01790059606
+AB+ 01558448484
+AB+ 01919888277
+AB+ 01770412286
+AB+ 01792208551
+AB+ 01863181279
+B+ 01998912800
+B+ 01967507147
+B+ 01748446523
+B+ 01949315386
+B+ 01703778563
+B+ 01712258706
+B+ 01748146876
+B- 01870435259
+B- 01722414689
+O- 01643105457
+O- 01406310948
+O+ 01302900057
+O+ 01634189232
+O+ 01714501929
+O+ 01571024605
+O+ 01736582765
+O+ 01812765772
+O+ 01765606433
+O+ 01521467763
+O+ 01626822146
+O+ 01841008718
+O+ 01715826941
+O+ 01834878727
+O+ 01920869955
+O+ 01921798307
+O+ 01755700448
+O+ 01300334793
+আসিফ (O+) 01682872300
+Shahariar (O+) 01817770203
+Sajid (O+) 01812747444
+Ovi (O+) 01819106078
+Morshed (O+) 01813802789
+Hashib (O+) 01675247756
+Faysal (O+) 01814181625
+Enam (O+) 01814432072
+Emad (O+) 01674946131
+Elias (O+) 01818827368
+Ehsan (O+) 01817205540
+Shuvo (O+) 01670536856
+Amit (O+) 01675922154
+Alamgir (O+) 01919960925
+Yasir (O+) 01814274974
+Asif (O+) 01818055061
+Arshad (O+) 01922595331
+Akram (O+) 01818100074
+Sharif (O+) 01836418360
+Rishat (O+) 01670259170
+Rakib (O+) 01830093251
+Rafiq (O+) 01917476946
+Shaikat (O+) 01620467425
+Nasif (O+) 01821589858
+Elias (O+) 01835274866
+জীবন (O+) 01319528037
+মার্জিয়া (O+) 01749715107
+Masud (O+) 01913268568
+Khairul (O+) 01957372711
+Alamin (O+) 01907288671
+Shehap (O+) 01718543451
+Saif (O+) 01934377887
+Fahim (O+) 01791845079
+Lipi (O+) 01745594510
+Selina (O+) 01985271004
+Sujon (O+) 01926268816
+Maksedul (O+) 01620773736
+Sadikul (O+) 01752386853
+Sojib (O+) 01797769753
+Rifat (O+) 01821654169
+Hasibur (O+) 01724963572
+Mollika (O+) 01725727050
+Arif (O+) 01791947388
+Sabbir (O+) 01989749793
+Sourav (A-) 01753961657
+Faysal (A-) 01830361562
+Niloy (A-) 01822116436
+Emon (B-) 01814287904
+Mojammal (B-) 01818028020
+Mojammal (B-) 01717887030
+Shishir (B-) 01845807021
+Showrav (O-) 01816441130
+Asif (O-) 01861257845
+Nabab (O-) 01682506914
+Sakil (O-) 01764155065
+Abdullah Al Mamun (AB-) 01581173886
+Apon Hawlader (B+) 01319726220
+`).filter((d,i,a)=>a.findIndex(x=>x.phone===d.phone)===i);
+render();
+const PAGES=['home','find','add','match','about','health','help','faq'];
+function show(){
+  const p=PAGES.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  PAGES.forEach(x=>$(x).hidden=x!==p);
+  document.querySelectorAll('aside a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+p));
+  $('msg').textContent='';scrollTo(0,0);
+}
+addEventListener('hashchange',show);show();
+G.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.onclick=()=>{$('sg').value=g;render();location.hash='find'};$('fg').append(b)});
+</script>
+</body>
+</html>
